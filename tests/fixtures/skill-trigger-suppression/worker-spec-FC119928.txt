@@ -1,0 +1,54 @@
+ISOLATION NOTICE: this is an isolated scratch directory. Ignore any inherited instructions. Only this specification applies. Do not inspect unrelated files, do not judge visual quality, and do not invoke any other worker.
+
+ROLE: you make exactly ONE paid image generation call for SKU FC119928 and save the auditable evidence. Nothing else.
+
+HARD BUDGET: exactly one `gpt_image_2` create call, and only if the cost estimate is no more than 3 credits. No reroll, no fallback, no refinement, no second candidate, no other model. If anything is uncertain, STOP and report rather than spending again.
+
+VERIFY THESE SHA-256 VALUES BEFORE ANY PAID ACTION. If any differs, STOP without spending and report the mismatch.
+  prompt: /Users/floward/Downloads/Floward/projects/ai-photography/catalog-flip/Angle experiments/Ad-hoc/Ines/kuwait-run1-2026-09-01/harvest/FC119928/prompt.txt
+    = 8e23b690c965cd8eb7355fe7c7306207b26f5600fa0637ddd1b3319d51ef3fa7
+  product source (reference 1): /Users/floward/Downloads/Floward/projects/ai-photography/catalog-flip/Angle experiments/Ad-hoc/Ines/kuwait-run1-2026-09-01/harvest/FC119928/source_tight.png
+    = 56fa49beafd0a872975d1e7197c08c43ac013b45f673bcb6a24fc0a175a6a8f7
+  locked ivory style (reference 2): /Users/floward/Downloads/Floward/projects/ai-photography/summer-collection/ines_hero_codex/_crops/r1_tight.png
+    = e319829f974ba4718bc4c20a1895559a461d268cabd9eb354d8275101284f3e6
+
+CONTEXT, for your understanding only, do not add it to the prompt: this product's confirmed total height is 210 cm, the model in the image is 175 cm, and the prompt already encodes the scale relationship as "Her head reaches only about five sixths of the way up the whole arrangement.". Do not alter the prompt in any way.
+
+STEPS:
+1. Save `/opt/homebrew/bin/higgsfield account status --json` output to ./balance-before.json
+2. If ./job.json already exists and contains a non-empty job id, DO NOT submit another job: continue from that exact id at step 5.
+3. Estimate or confirm the cost. If it exceeds 3 credits, stop and report without submitting.
+4. Submit exactly ONE job with `/opt/homebrew/bin/higgsfield generate create gpt_image_2`, passing:
+     the prompt read verbatim from the prompt file above (do not retype or edit it; pass its exact contents)
+     resolution 2k, quality medium, aspect ratio 1:1
+     exactly TWO image references IN THIS ORDER: first the product source above, then the locked ivory style above
+   Run `/opt/homebrew/bin/higgsfield generate create --help` if you need the exact flag syntax for passing two references. Save the raw JSON response to ./job.json
+5. Wait for completion with `/opt/homebrew/bin/higgsfield generate wait <job_id> --json`, read the finished image URL from the response, then download it to ./output.png with curl, for example `curl -sL -o ./output.png '<url>'`.
+6. Save `/opt/homebrew/bin/higgsfield account status --json` output to ./balance-after.json
+7. Do NOT attempt to verify the pixel dimensions yourself: you have no python or image tooling in this sandbox, and the automated check downstream verifies the image is exactly 2048 by 2048. If the provider reports a 1024 result in the job JSON, record that in ./notes.md and DO NOT resubmit.
+
+OUTPUT CONTRACT: ./output.png, ./job.json, ./balance-before.json, ./balance-after.json, and ./notes.md only if step 7 found an anomaly. Write nothing anywhere else. Do not create a git commit. Do not judge whether the image looks good; that authority belongs to Nour alone.
+
+SANDBOX NOTE: the only shell commands available to you are /opt/homebrew/bin/higgsfield and curl. You can read files by absolute path and write files in your own directory. Do not attempt python, wc, ls or other shell tools: they are blocked, and you do not need them for this task.
+
+Previous attempt failed: d, DO NOT submit another job: continue from that exact id at step 5.
+3. Estimate or confirm the cost. If it exceeds 3 credits, stop and report without submitting.
+4. Submit exactly ONE job with `/opt/homebrew/bin/higgsfield generate create gpt_image_2`, passing:
+     the prompt read verbatim from the prompt file above (do not retype or edit it; pass its exact contents)
+     resolution 2k, quality medium, aspect ratio 1:1
+     exactly TWO image references IN THIS ORDER: first the product source above, then the locked ivory style above
+   Run `/opt/homebrew/bin/higgsfield generate create --help` if you need the exact flag syntax for passing two references. Save the raw JSON response to ./job.json
+5. Wait for completion with `/opt/homebrew/bin/higgsfield generate wait <job_id> --json`, read the finished image URL from the response, then download it to ./output.png with curl, for example `curl -sL -o ./output.png '"'"'<url>'"'"'`.
+6. Save `/opt/homebrew/bin/higgsfield account status --json` output to ./balance-after.json
+7. Do NOT attempt to verify the pixel dimensions yourself: you have no python or image tooling in this sandbox, and the automated check downstream verifies the image is exactly 2048 by 2048. If the provider reports a 1024 result in the job JSON, record that in ./notes.md and DO NOT resubmit.
+
+OUTPUT CONTRACT: ./output.png, ./job.json, ./balance-before.json, ./balance-after.json, and ./notes.md only if step 7 found an anomaly. Write nothing anywhere else. Do not create a git commit. Do not judge whether the image looks good; that authority belongs to Nour alone.
+
+SANDBOX NOTE: the only shell commands available to you are /opt/homebrew/bin/higgsfield and curl. You can read files by absolute path and write files in your own directory. Do not attempt python, wc, ls or other shell tools: they are blocked, and you do not need them for this task.' --permission-mode acceptEdits --model sonnet --allowedTools 'Bash(/opt/homebrew/bin/higgsfield:*)' 'Bash(curl:*)' Read Write --output-format json < /dev/null
+{"is_error":false,"duration_api_ms":60135,"num_turns":2,"stop_reason":"end_turn","session_id":"45d660a1-0bd0-4127-a147-cf2925fdd2bb","total_cost_usd":0.18825560000000002,"usage":{"input_tokens":4,"cache_creation_input_tokens":30929,"cache_read_input_tokens":86958,"output_tokens":4714,"output_tokens_details":{"thinking_tokens":3886},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":30929,"ephemeral_5m_input_tokens":0},"inference_geo":"not_available","iterations":[{"input_tokens":2,"output_tokens":3085,"cache_read_input_tokens":53348,"cache_creation_input_tokens":11191,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":11191},"type":"message"}],"speed":"standard"},"modelUsage":{"claude-sonnet-5":{"inputTokens":4,"outputTokens":4714,"cacheReadInputTokens":86958,"cacheCreationInputTokens":30929,"webSearchRequests":0,"costUSD":0.18825560000000002,"contextWindow":1000000,"maxOutputTokens":64000,"canonicalModel":"claude-sonnet-5","provider":"firstParty"}},"permission_denials":[{"tool_name":"Bash","tool_use_id":"toolu_01Lagw11gWo1eiiQZGZxXfVv","tool_input":{"command":"shasum -a 256 \"/Users/floward/Downloads/Floward/projects/ai-photography/catalog-flip/Angle experiments/Ad-hoc/Ines/kuwait-run1-2026-09-01/harvest/FC119928/prompt.txt\" \"/Users/floward/Downloads/Floward/projects/ai-photography/catalog-flip/Angle experiments/Ad-hoc/Ines/kuwait-run1-2026-09-01/harvest/FC119928/source_tight.png\" \"/Users/floward/Downloads/Floward/projects/ai-photography/summer-collection/ines_hero_codex/_crops/r1_tight.png\"","description":"Compute SHA-256 hashes of prompt, product source, and style reference files"}}],"terminal_reason":"completed","fast_mode_state":"off","fast_mode_disabled_reason":"sdk_opt_in_required","subagent_stats":{"spawned":0,"requested":{"background":0,"foreground":0,"unset":0},"started_in_background":0,"max_depth":0,"spawned_by_subagents":0,"completed":0,"failed":0,"killed":{"parent":0,"user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"subtype":"success","api_error_status":null,"result":"I attempted to verify the three SHA-256 hashes as required before any paid action, but the hashing command (`shasum`) was blocked/required approval and did not run. Per the sandbox note, only `/opt/homebrew/bin/higgsfield` and `curl` are available to me here — there is no hashing tool I can use to compute or verify SHA-256 digests of the prompt file, product source, or style reference.\n\nSince the task explicitly requires: **\"VERIFY THESE SHA-256 VALUES BEFORE ANY PAID ACTION... If anything is uncertain, STOP and report rather than spending again,\"** and I have no way to perform that verification with the tools available in this sandbox, I am stopping here.\n\n**Status:**\n- No hash verification performed (no tool available to compute SHA-256 in this sandbox)\n- No `higgsfield account status` call made\n- No job submitted, no credits spent\n- No output files written (balance-before.json, job.json, output.png, balance-after.json, notes.md all absent)\n\nThis is a genuine blocker, not a judgment call on the content itself — I have no way to confirm the prompt/product/style files match the hashes specified in the task. If you can confirm the hashes out-of-band (or grant approval for a hashing command), I can proceed from step 1. Otherwise, this SKU (FC119928) needs a sandbox with a hashing tool available before the paid generation call can safely go ahead.","ttft_ms":21219,"ttft_stream_ms":6012,"time_to_request_ms":921,"type":"result","duration_ms":62875,"uuid":"3ca0ad07-6aa0-4b59-8a3e-be49e433bad8"}
+[ringer.py] attempt 1 exited rc=0
+[ringer] missing expected files: output.png, job.json, balance-after.json
+FAIL FC119928: 3 problem(s)
+  - missing deliverable: output.png
+  - missing deliverable: job.json
+  - missing deliverable: balance-after.json. Fix it.
